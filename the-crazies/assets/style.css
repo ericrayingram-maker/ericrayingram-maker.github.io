@@ -1,0 +1,142 @@
+/* The Crazies — blog stylesheet 
+   Same look as the printed issues: cream newsprint #f3ecdb, ink #14110d, red #a3141a accents,
+   Playfair Display for masthead and headlines, Source Serif Pro for body, Barlow Condensed for labels. */
+
+@font-face { font-family: "Playfair Display"; src: url("fonts/PlayfairDisplay-VariableFont_wght.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
+@font-face { font-family: "Playfair Display"; src: url("fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
+@font-face { font-family: "Source Serif Pro"; src: url("fonts/SourceSerifPro-Regular.ttf") format("truetype"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Source Serif Pro"; src: url("fonts/SourceSerifPro-Bold.ttf") format("truetype"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Source Serif Pro"; src: url("fonts/SourceSerifPro-It.ttf") format("truetype"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); font-weight: 600; }
+@font-face { font-family: "Barlow Condensed"; src: url("fonts/BarlowCondensed-Bold.ttf") format("truetype"); font-weight: 700; }
+
+:root { --paper:#f3ecdb; --ink:#14110d; --red:#a3141a; --muted:#6b5f4a; --rule:#b9ac90; --deck:#2b2519; }
+
+* { box-sizing: border-box; }
+html { font-family: "Source Serif Pro", Georgia, serif; color: var(--ink); font-size: 18px; line-height: 1.5; }
+body { margin: 0; background: var(--paper); }
+a { color: var(--red); text-decoration: underline; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; margin: 0; }
+
+
+/* site nav */
+.sitenav { max-width: 1080px; margin: 0 auto; padding: 8px 24px 0; display: flex; justify-content: space-between; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+.sitenav a { color: var(--ink); text-decoration: none; margin-left: 18px; border-bottom: 1px solid transparent; }
+.sitenav a:hover, .sitenav a[aria-current] { border-bottom-color: var(--red); color: var(--red); }
+.sitenav .brand { margin-left: 0; font-style: italic; font-family: "Playfair Display", serif; text-transform: none; letter-spacing: 0; font-size: 17px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 14px 24px 40px; }
+
+/* masthead (as printed) */
+.mast { text-align: center; border-top: 5px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 4px 0 12px; position: relative; margin-top: 6px; }
+.mast::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; border-bottom: 3px solid var(--ink); }
+.ears { display: flex; justify-content: space-between; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding: 3px 0 5px; }
+.mast h1 { font-weight: 900; font-size: clamp(64px, 13vw, 132px); line-height: 1.0; letter-spacing: -.02em; margin: 10px 0 0; }
+.mast h1 a { color: inherit; text-decoration: none; }
+.motto { font-family: "Playfair Display", serif; font-style: italic; font-size: 18px; margin-top: 6px; color: #3a3328; }
+
+/* labels */
+.kick { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; font-size: 15px; color: var(--red); display: flex; align-items: center; gap: 10px; }
+.kick .num { font-family: "Playfair Display", serif; font-weight: 900; font-size: 40px; letter-spacing: 0; line-height: 1; color: var(--ink); border-right: 2px solid var(--red); padding-right: 10px; }
+.runhead { font-family: "Barlow Condensed", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .2em; font-size: 14px; text-align: center; border-top: 4px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 4px 0; margin: 40px 0 22px; }
+.deck { font-family: "Playfair Display", serif; font-style: italic; font-size: 19px; line-height: 1.38; margin: 10px 0 0; color: var(--deck); }
+.by { font-family: "Barlow Condensed", sans-serif; font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin: 10px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.src { font-family: "Barlow Condensed", sans-serif; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; margin: 10px 0 0; }
+
+figure { margin: 0; }
+figure img { border: 1px solid var(--ink); width: 100%; }
+figcaption { font-family: "Barlow Condensed", sans-serif; font-size: 13.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding-top: 4px; }
+figcaption::before { content: "▪ "; color: var(--red); }
+
+/* home: featured issue */
+.featured { display: grid; grid-template-columns: 1.05fr 1fr; gap: 36px; margin-top: 34px; align-items: start; }
+.featured h2 { font-weight: 900; font-size: clamp(30px, 4vw, 44px); line-height: 1.06; margin-top: 8px; }
+.featured h2 a { color: inherit; text-decoration: none; }
+.featured h2 a:hover { text-decoration: underline; }
+.btnrow { margin-top: 18px; display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 15px; padding: 8px 16px; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; background: transparent; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { border-color: var(--red); color: var(--red); }
+.btn.primary:hover { background: var(--red); border-color: var(--red); color: #fff; }
+
+.topstories { list-style: none; margin: 18px 0 0; padding: 0; }
+.topstories li { border-top: 1px solid var(--rule); padding: 10px 0; display: grid; grid-template-columns: 44px 1fr; gap: 8px; }
+.topstories .n { font-family: "Playfair Display", serif; font-weight: 900; font-size: 26px; line-height: 1; }
+.topstories .kt { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; color: var(--red); }
+.topstories a { font-family: "Playfair Display", serif; font-weight: 700; font-size: 19px; line-height: 1.15; color: var(--ink); text-decoration: none; }
+.topstories a:hover { text-decoration: underline; }
+
+.issuecards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 6px; }
+.issuecards .card figure img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+.issuecards .card .meta, .archive-list .meta { font-family: "Barlow Condensed", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.issuecards .card h3 { font-weight: 700; font-size: 19px; line-height: 1.15; margin-top: 4px; }
+.issuecards .card h3 a, .archive-list h3 a { color: var(--ink); text-decoration: none; }
+.issuecards .card h3 a:hover, .archive-list h3 a:hover { text-decoration: underline; }
+
+/* archive */
+.archive-list { list-style: none; margin: 0; padding: 0; }
+.archive-list li { display: grid; grid-template-columns: 110px 230px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.archive-list figure img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; }
+.archive-list .issueno { font-family: "Playfair Display", serif; font-weight: 900; font-size: 34px; line-height: 1; }
+.archive-list .range { font-family: "Barlow Condensed", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; font-size: 15px; color: var(--muted); margin-top: 6px; }
+.archive-list h3 { font-weight: 900; font-size: 27px; line-height: 1.1; }
+.archive-list .deck { font-size: 17px; }
+.archive-list .links { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .1em; font-size: 14.5px; margin-top: 8px; }
+
+/* issue page */
+.issue-cover { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; margin-top: 30px; align-items: start; }
+.issue-cover h2 { font-weight: 900; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.06; margin-top: 6px; }
+.contents { margin-top: 18px; border-top: 3px double var(--ink); padding-top: 8px; }
+.contents h3 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: .18em; font-size: 15px; }
+.contents ol { margin: 6px 0 0; padding-left: 26px; }
+.contents li { margin: 3px 0; font-size: 16px; }
+.contents a { color: var(--ink); text-decoration: none; }
+.contents a:hover { text-decoration: underline; }
+
+.story { margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--rule); }
+.story.lead { border-top: 0; padding-top: 0; }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; margin-top: 10px; }
+.story-grid.noimg { grid-template-columns: 1fr; }
+.story h2 { font-weight: 900; font-size: 30px; line-height: 1.08; }
+.story.lead h2 { font-size: 38px; line-height: 1.05; }
+.story .text p { margin: 0 0 10px; font-size: 17.5px; line-height: 1.5; }
+.story.lead .text > p.opening::first-line { font-variant-caps: all-small-caps; letter-spacing: .04em; font-weight: 700; }
+
+.briefs { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.brief { border-top: 1px solid var(--ink); padding-top: 10px; }
+.brief h3 { font-weight: 900; font-size: 23px; line-height: 1.12; margin: 6px 0 6px; }
+.brief p { margin: 0 0 8px; font-size: 16.5px; }
+.brief figure { margin: 8px 0; }
+
+.colophon { border-top: 3px double var(--ink); margin-top: 40px; padding-top: 12px; }
+.colophon h3 { font-size: 20px; font-weight: 900; }
+.colophon p { font-size: 16px; margin: 8px 0; }
+.colophon .small { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: var(--muted); }
+.issue-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 26px; font-family: "Barlow Condensed", sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: 15px; }
+.endmark { text-align: center; font-family: "Playfair Display", serif; font-weight: 900; font-size: 22px; margin-top: 26px; }
+.endmark::before, .endmark::after { content: "✦"; color: var(--red); font-size: 14px; margin: 0 12px; vertical-align: middle; }
+
+.sitefoot { border-top: 1px solid var(--ink); margin-top: 40px; padding-top: 10px; text-align: center; font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .12em; font-size: 13.5px; color: var(--muted); }
+
+/* templates */
+.tpl-note { border: 2px dashed var(--red); padding: 10px 14px; margin: 22px 0; font-family: "Barlow Condensed", sans-serif; font-size: 16px; letter-spacing: .04em; }
+.placeholder { background: #f6d9a8; padding: 0 4px; border-radius: 2px; }
+
+@media (max-width: 820px) {
+  .featured, .issue-cover, .story-grid, .briefs { grid-template-columns: 1fr; }
+  .issuecards { grid-template-columns: repeat(2, 1fr); }
+  .archive-list li { grid-template-columns: 90px 1fr; }
+  .archive-list figure { display: none; }
+}
+
+/* lead: single column, art under the byline as on the printed lead page */
+.leadgrid .text figure { margin: 6px 0 16px; max-width: 760px; }
+.topstories .n.also { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color: var(--red); padding-top: 8px; }
+
+/* about page */
+.about { max-width: 640px; margin: 28px auto 0; }
+.about h2 { font-weight: 900; font-size: clamp(30px, 4vw, 42px); line-height: 1.1; margin-bottom: 14px; }
+.about p { margin: 0 0 14px; }
+.about .small { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }

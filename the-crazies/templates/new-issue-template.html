@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Crazies — Issue No. {{ISSUE_NUMBER}} — {{ISSUE_DATE_LONG}}</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<!--
+=====================================================================
+ THE CRAZIES — NEW ISSUE TEMPLATE
+=====================================================================
+ HOW TO FILL IT IN
+   Replace every {{PLACEHOLDER}}. Delete any optional block you don't use
+   (a story's image, a story's dek, an extra source link, an Also Strange brief).
+   Save the finished copy as  issues/issue-NNN-YYYY-MM-DD.html
+   (NNN = issue number padded to 3 digits, date = the issue's publication date).
+   Put the art in  assets/img/issue-N/  and the printed PDF in  assets/pdfs/.
+   Then add the issue to archive/index.html (newest first) and feature it on index.html.
+
+ PLACEHOLDERS
+   {{ISSUE_NUMBER}}        e.g. 6
+   {{ISSUE_DATE_LONG}}     e.g. Friday, December 11, 2026
+   {{DATE_WINDOW}}         stories-published window, e.g. Dec 9–11, 2026
+   {{COVER_IMAGE}}         cover art file, e.g. ../assets/img/issue-6/cover.jpg
+   {{COVER_CAPTION}}       e.g. Cover: “Title of the Art” — AI-generated art
+   {{COVER_HEADLINE}}      cover headline (usually the lead headline)
+   {{COVER_DECK}}          cover blurb: the lead teaser, then "Plus: ..." and
+                           "Thirteen real stories inside, ranked by how wild they are."
+   {{HEADLINE}}            story headline
+   {{DEK}}                 story dek (italic line under the headline; the lead has one)
+   {{KICKER}}              section · place, e.g. Crime · Santa Clara County, California
+   {{BYLINE}}              e.g. By Iris Kwok · Los Angeles Times · Dec 9, 2026
+   {{BODY_PARAGRAPH}}      one paragraph of the story (repeat the <p> for each paragraph)
+   {{IMAGE}} / {{IMAGE_CAPTION}}   story art; caption always ends "— AI-generated art"
+   {{SOURCE_NAME}}         outlet name as printed, e.g. Los Angeles Times
+   {{SOURCE_DOMAIN}}       e.g. latimes.com
+   {{SOURCE_URL}}          the verified source link
+   {{EXTRA_SOURCE_NAME}} / {{EXTRA_SOURCE_URL}}   optional second link (corroboration)
+   {{BRIEF_...}}           Also Strange brief fields
+   {{ABOUT_NOTES}}         issue-specific notes (translations, allegations, etc.)
+   {{PDF_FILE}}            printed issue PDF in ../assets/pdfs/
+
+ RANKING ORDER
+   Stories run in rank order, 1 = the lead (wildest), then 2, 3, ... down the page.
+   Recent issues: 11 ranked stories + 2 "Also Strange" briefs = "Thirteen real stories".
+   The contents list and the home-page list follow the same order.
+
+ STYLE GUIDE
+   - Verified sources only. Open the source page itself; it must load, be a reputable
+     outlet, be dated inside {{DATE_WINDOW}}, and say what we print. If the main source
+     can't be opened in full, confirm with a second outlet you did open and link that;
+     otherwise cut the story.
+   - Dated inside the window. If the event is older but the linked report is inside the
+     window, that's fine; note it in the story log.
+   - Playful but never mean. Skip sad news, injured victims, public-safety scares,
+     cruelty, and anything where the joke lands on someone in hardship.
+   - No repeats: check the no-repeat URL list in /workspace/the-crazies/stories-*.md.
+   - Stories involving arrests or criminal cases describe what police and courts have
+     said; allegations stay allegations.
+   - Every picture is AI-generated art, captioned "AI-generated art"; never a real,
+     identifiable person and never presented as a photo of a real event.
+   - Never invent stories, dates, quotes, or sources.
+   - Keep the About link in the nav on every page.
+=====================================================================
+-->
+
+<nav class="sitenav" aria-label="Site">
+  <a class="brand" href="../index.html">The Crazies</a>
+  <span><a href="../index.html">Home</a><a href="../archive/index.html">Archive</a><a href="../about/index.html">About</a></span>
+</nav>
+<main class="wrap">
+
+<header class="mast">
+ <div class="ears"><span>Issue No. {{ISSUE_NUMBER}}</span><span>{{DATE_WINDOW}}</span></div>
+ <h1><a href="../index.html">The Crazies</a></h1>
+ <div class="motto">The world’s strangest real news &middot; {{ISSUE_DATE_LONG}}</div>
+</header>
+
+<!-- COVER: cover art + lead teaser + contents -->
+<section class="issue-cover">
+  <figure><img src="{{COVER_IMAGE}}" alt="{{COVER_CAPTION}}"><figcaption>{{COVER_CAPTION}}</figcaption></figure>
+  <div>
+  <div class="kick"><span class="kt">Lead story</span></div>
+  <h2><a href="#story-1" style="color:inherit;text-decoration:none">{{COVER_HEADLINE}}</a></h2>
+  <p class="deck">{{COVER_DECK}}</p>
+  <div class="contents"><h3>In this issue · ranked by how wild they are</h3><ol>
+    <li><a href="#story-1">{{HEADLINE_1}}</a></li>
+    <li><a href="#story-2">{{HEADLINE_2}}</a></li>
+    <li><a href="#story-3">{{HEADLINE_3}}</a></li>
+    <!-- continue through the last ranked story -->
+    <li><a href="#also-strange">Also Strange</a></li>
+  </ol></div>
+  <div class="btnrow"><a class="btn" href="../assets/pdfs/{{PDF_FILE}}">Printed issue (PDF)</a></div>
+</div>
+</section>
+
+<!-- RANK 1: THE LEAD (headline, dek, byline, art, body, source) -->
+<div class="runhead">The Lead</div>
+<article class="story lead" id="story-1">
+<div class="kick"><span class="num">1</span><span class="kt">{{KICKER}}</span></div>
+<div class="story-grid noimg leadgrid"><div class="text">
+  <h2>{{HEADLINE}}</h2>
+  <p class="deck">{{DEK}}</p>
+  <div class="by">{{BYLINE}}</div>
+  <figure><img src="{{IMAGE}}" alt="{{IMAGE_CAPTION}}"><figcaption>{{IMAGE_CAPTION}}</figcaption></figure>
+  <p class="opening">{{BODY_PARAGRAPH_1}}</p>
+  <p>{{BODY_PARAGRAPH_2}}</p>
+  <!-- more paragraphs -->
+  <p class="src">Source: <a href="{{SOURCE_URL}}">{{SOURCE_NAME}} — {{SOURCE_DOMAIN}} ↗</a> · <a href="{{EXTRA_SOURCE_URL}}">{{EXTRA_SOURCE_NAME}} ↗</a></p>
+</div></div>
+</article>
+
+<!-- RANKS 2…N: one block per story, in rank order. Copy this block for each story. -->
+<div class="runhead">Ranked by wildness</div>
+<article class="story" id="story-2">
+<div class="kick"><span class="num">2</span><span class="kt">{{KICKER}}</span></div>
+<div class="story-grid">
+  <div class="text">
+    <h2>{{HEADLINE}}</h2>
+    <div class="by">{{BYLINE}}</div>
+    <p>{{BODY_PARAGRAPH_1}}</p>
+    <p>{{BODY_PARAGRAPH_2}}</p>
+    <p class="src">Source: <a href="{{SOURCE_URL}}">{{SOURCE_NAME}} — {{SOURCE_DOMAIN}} ↗</a></p>
+  </div>
+  <figure><img src="{{IMAGE}}" alt="{{IMAGE_CAPTION}}"><figcaption>{{IMAGE_CAPTION}}</figcaption></figure>
+</div>
+</article>
+
+<!-- ALSO STRANGE: short briefs (recent issues carry two) -->
+<div class="runhead" id="also-strange">Also Strange</div>
+<div class="briefs">
+  <article class="brief">
+    <div class="kick"><span class="kt">{{BRIEF_KICKER}}</span></div>
+    <h3>{{BRIEF_HEADLINE}}</h3>
+    <p>{{BRIEF_TEXT}}</p>
+    <p class="src">Source: <a href="{{BRIEF_SOURCE_URL}}">{{BRIEF_SOURCE_NAME}} — {{BRIEF_SOURCE_DOMAIN}} ↗</a></p>
+  </article>
+  <article class="brief">
+    <div class="kick"><span class="kt">{{BRIEF_KICKER}}</span></div>
+    <h3>{{BRIEF_HEADLINE}}</h3>
+    <p>{{BRIEF_TEXT}}</p>
+    <p class="src">Source: <a href="{{BRIEF_SOURCE_URL}}">{{BRIEF_SOURCE_NAME}} — {{BRIEF_SOURCE_DOMAIN}} ↗</a></p>
+  </article>
+</div>
+
+<div class="colophon">
+<h3>About this issue</h3>
+<p>Every story in The Crazies is real and linked to its original source. {{ABOUT_NOTES}} Every picture is <b>AI-generated art</b>: original illustration and photography-style images made for this paper. None is a photo of a real event, and none depicts a real, identifiable person. Stories are ranked by how wild we judge them. Stories involving arrests or criminal cases describe what police and courts have said.</p>
+<p class="small">Issue No. {{ISSUE_NUMBER}} · {{ISSUE_DATE_LONG}} · Stories from {{DATE_WINDOW}} (Pacific Time). Source links checked {{LINKS_CHECKED_DATE}}.</p>
+<p class="small"><a href="../assets/pdfs/{{PDF_FILE}}">Read the printed issue (PDF)</a> · <a href="../archive/index.html">All issues</a></p>
+</div>
+<div class="issue-nav"><a href="{{PREVIOUS_ISSUE_FILE}}">← Issue No. {{PREVIOUS_ISSUE_NUMBER}}</a><a href="../archive/index.html">Archive</a><span></span></div>
+<div class="endmark">The Crazies</div>
+
+</main>
+<footer class="sitefoot">The Crazies · The world’s strangest real news</footer>
+</body>
+</html>
