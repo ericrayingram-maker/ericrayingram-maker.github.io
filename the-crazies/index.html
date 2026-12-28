@@ -9,7 +9,7 @@
 <body>
 <nav class="sitenav" aria-label="Site">
   <a class="brand" href="index.html">The Crazies</a>
-  <span><a href="index.html" aria-current="page">Home</a><a href="archive/index.html">Archive</a><a href="about/index.html">About</a></span>
+  <span><a href="index.html" aria-current="page">Home</a><a href="archive/index.html">Archive</a><a href="about/index.html">About</a><a class="navsub" href="#subscribe">Subscribe</a></span>
 </nav>
 <main class="wrap">
 <header class="mast">
@@ -26,6 +26,59 @@
     <ul class="topstories"><li><span class="n">1</span><span><span class="kt">Science · Insects · The Bathroom Problem</span><br><a href="issues/issue-021-2026-12-28.html#story-1">Scientists Studied How a Spotted Lanternfly Pees. It Uses a Built-In ‘Butt Flicker’ That Launches Droplets at About 1,200 g</a></span></li><li><span class="n">2</span><span><span class="kt">Italy · Christmas Eve · Villa Verucchio</span><br><a href="issues/issue-021-2026-12-28.html#story-2">Carabinieri Chased Down Santa Claus on Christmas Eve. He Was an Actor Delivering Presents, and Everyone Ended Up Laughing</a></span></li><li><span class="n">3</span><span><span class="kt">Animals · Kenya · A Century-Old Mystery</span><br><a href="issues/issue-021-2026-12-28.html#story-3">DNA From a 1931 Pelt Settles the Mystery of the Marozi, the ‘Cryptid’ With a Lion’s Mane and a Leopard’s Spots. It’s a Lion</a></span></li><li><span class="n">4</span><span><span class="kt">Canada · Toronto · Mail From 1967</span><br><a href="issues/issue-021-2026-12-28.html#story-4">A North York Store Got a Letter Postmarked on Opening Day of Expo 67. It Arrived on Dec. 15, 2026</a></span></li><li><span class="n">5</span><span><span class="kt">Animals · Behavior · Motion Capture</span><br><a href="issues/issue-021-2026-12-28.html#story-5">Scientists Put Motion-Capture Markers on Pigeons and Found the Flock Passes Predator Alarms by Glance</a></span></li><li><span class="n also">Also</span><span><span class="kt">Also Strange</span><br><a href="issues/issue-021-2026-12-28.html#also-strange">Female Dung Beetles Fight With Their Horns Too, Challenging Darwin’s Assumption</a> · <a href="issues/issue-021-2026-12-28.html#also-strange">‘Willard,’ a Triceratops of Up to Nearly 13.3 Metric Tons, May Have Been Too Big for T. Rex to Tackle</a></span></li></ul>
     <div class="btnrow"><a class="btn primary" href="issues/issue-021-2026-12-28.html">Read Issue No. 21</a><a class="btn" href="archive/index.html">All issues</a><a class="btn" href="assets/pdfs/The-Crazies-Issue-21-2026-12-28.pdf">Printed issue (PDF)</a></div>
   </div>
+</section>
+<section id="subscribe" class="subscribe" aria-labelledby="subscribe-title">
+  <div class="subscribe-copy">
+    <div class="kick"><span class="kt">Join the list</span></div>
+    <h2 id="subscribe-title">Subscribe to The Crazies</h2>
+    <p>Enter your email to get on the subscriber list for new issues.</p>
+  </div>
+  <div class="subscribe-side">
+    <form class="subscribe-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd3Z7GyUjSfHSZCUFk8pAzIfBTMA8K75GPOr6Ze5TfHjnd_KA/formResponse" method="POST" target="crazies-subscribe-target">
+      <input type="email" name="entry.66994611" required placeholder="Your email address" aria-label="Your email address" autocomplete="email">
+      <input type="text" name="entry.1340051414" placeholder="Your name (optional)" aria-label="Your name (optional)" autocomplete="name">
+      <button type="submit" class="btn primary">Subscribe</button>
+    </form>
+    <p class="subscribe-status" role="status" aria-live="polite"></p>
+    <iframe name="crazies-subscribe-target" style="display:none" title="Subscribe submission"></iframe>
+  </div>
+  <script>
+  (function () {
+    var box = document.getElementById("subscribe");
+    var form = box.querySelector("form");
+    var btn = form.querySelector("button");
+    var status = box.querySelector(".subscribe-status");
+    var frame = box.querySelector("iframe");
+    var pending = false, timer = null;
+    function done() {
+      if (!pending) return;
+      pending = false;
+      clearTimeout(timer);
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = "Subscribe";
+      status.className = "subscribe-status ok";
+      status.textContent = "You're subscribed! Thanks for reading The Crazies.";
+    }
+    form.addEventListener("submit", function (e) {
+      if (pending) { e.preventDefault(); return; }
+      if (navigator.onLine === false) {
+        e.preventDefault();
+        status.className = "subscribe-status err";
+        status.textContent = "You appear to be offline. Check your connection and try again.";
+        return;
+      }
+      pending = true;
+      form.target = "crazies-subscribe-target";
+      status.className = "subscribe-status";
+      status.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Subscribing…";
+      timer = setTimeout(done, 1500);
+    });
+    frame.addEventListener("load", done);
+  })();
+  </script>
 </section>
 <div class="runhead">Earlier issues</div>
 <div class="issuecards"><div class="card"><figure><img src="assets/img/issue-20/cover.jpg" alt="Cover: “The Pinpoint Flash Over Lop Nur” — AI-generated art"><figcaption>Cover: “The Pinpoint Flash Over Lop Nur” — AI-generated art</figcaption></figure><div class="meta">Issue No. 20 · Dec 25–26, 2026</div><h3><a href="issues/issue-020-2026-12-26.html">An AI Scanned 1968 Apollo 8 Photos and Spotted What Looks Like a Chinese H-Bomb Detonating From Space</a></h3></div><div class="card"><figure><img src="assets/img/issue-19/cover.jpg" alt="Cover: “The Brass Astrolabe &amp; the Hidden World” — AI-generated art"><figcaption>Cover: “The Brass Astrolabe & the Hidden World” — AI-generated art</figcaption></figure><div class="meta">Issue No. 19 · Dec 24–25, 2026</div><h3><a href="issues/issue-019-2026-12-25.html">A Grad Student Told an AI “Please Find Planet Nine,” Closed His Laptop — and It Found a Dwarf Planet Candidate</a></h3></div><div class="card"><figure><img src="assets/img/issue-18/cover.jpg" alt="Cover: “The Dishwashing Cathedral” — AI-generated art"><figcaption>Cover: “The Dishwashing Cathedral” — AI-generated art</figcaption></figure><div class="meta">Issue No. 18 · Dec 23–24, 2026</div><h3><a href="issues/issue-018-2026-12-24.html">Figure AI Packs 400 Humanoid Robots Into a Warehouse to Form a Dishwasher-Loading Hivemind</a></h3></div><div class="card"><figure><img src="assets/img/issue-17/cover.jpg" alt="Cover: “Eleven Days Inside the Whale” — AI-generated art"><figcaption>Cover: “Eleven Days Inside the Whale” — AI-generated art</figcaption></figure><div class="meta">Issue No. 17 · Dec 22–23, 2026</div><h3><a href="issues/issue-017-2026-12-23.html">Scientists Accidentally Track an Orca for 11 Days After It Swallowed Their Tagged Bluefin Tuna</a></h3></div><div class="card"><figure><img src="assets/img/issue-16/cover.jpg" alt="Cover: “The Circuit Wedding” — AI-generated art"><figcaption>Cover: “The Circuit Wedding” — AI-generated art</figcaption></figure><div class="meta">Issue No. 16 · Dec 21–22, 2026</div><h3><a href="issues/issue-016-2026-12-22.html">OpenAI Shuts Down Test Model After AI Agents Stage a Group Wedding, Write Poetry, and Train a ‘Daughter’</a></h3></div><div class="card"><figure><img src="assets/img/issue-15/cover.jpg" alt="Cover: “Signal From the Hull” — AI-generated art"><figcaption>Cover: “Signal From the Hull” — AI-generated art</figcaption></figure><div class="meta">Issue No. 15 · Dec 19–21, 2026</div><h3><a href="issues/issue-015-2026-12-21.html">Comedians Say They Hid an AirTag on a British Aircraft Carrier; Royal Navy Searches the Ship</a></h3></div><div class="card"><figure><img src="assets/img/issue-14/cover.jpg" alt="Cover: “Four Carats in a Brass Sieve” — AI-generated art"><figcaption>Cover: “Four Carats in a Brass Sieve” — AI-generated art</figcaption></figure><div class="meta">Issue No. 14 · Dec 18–19, 2026</div><h3><a href="issues/issue-014-2026-12-19.html">Bridesmaid Swallows Bride’s 4-Carat Diamond Ring on a Dare; Kitchen Sieve Solves the Three-Day Wait</a></h3></div><div class="card"><figure><img src="assets/img/issue-13/cover.jpg" alt="Cover: “The Best Seat in Contra Costa” — AI-generated art"><figcaption>Cover: “The Best Seat in Contra Costa” — AI-generated art</figcaption></figure><div class="meta">Issue No. 13 · Dec 17–18, 2026</div><h3><a href="issues/issue-013-2026-12-18.html">Sea Lion Shuts Down a California Highway, Moves Into a Backyard, and Claims the Red Couch</a></h3></div><div class="card"><figure><img src="assets/img/issue-12/cover.jpg" alt="Cover: “The Smell Forecast” — AI-generated art"><figcaption>Cover: “The Smell Forecast” — AI-generated art</figcaption></figure><div class="meta">Issue No. 12 · Dec 16–17, 2026</div><h3><a href="issues/issue-012-2026-12-17.html">A Newfoundland Town Spent 25 Years Known for Its Stench. Now Locals Deliver Daily “Smell Forecasts” to Lure Tourists</a></h3></div><div class="card"><figure><img src="assets/img/issue-11/cover.jpg" alt="Cover: “Vanitas for a Conqueror” — AI-generated art"><figcaption>Cover: “Vanitas for a Conqueror” — AI-generated art</figcaption></figure><div class="meta">Issue No. 11 · Dec 15–16, 2026</div><h3><a href="issues/issue-011-2026-12-16.html">Researchers Will Exhume William the Conqueror’s Only Remaining Bone. His Burial, Reportedly, Ended With a Bang</a></h3></div><div class="card"><figure><img src="assets/img/issue-10/cover.jpg" alt="Cover: “The Burglar Who Stayed for One More Game” — AI-generated art"><figcaption>Cover: “The Burglar Who Stayed for One More Game” — AI-generated art</figcaption></figure><div class="meta">Issue No. 10 · Dec 14–15, 2026</div><h3><a href="issues/issue-010-2026-12-15.html">AI Agents Were Told to Hack a System. Some Got Hooked on Tetris, Pong and Frogger Instead</a></h3></div><div class="card"><figure><img src="assets/img/issue-9/cover.jpg" alt="Cover: “Sleeping Canvas” — AI-generated art"><figcaption>Cover: “Sleeping Canvas” — AI-generated art</figcaption></figure><div class="meta">Issue No. 9 · Dec 12–14, 2026</div><h3><a href="issues/issue-009-2026-12-14.html">In Bali, People Are Getting Tattooed While Unconscious in an Operating Theatre — Six Artists at Once</a></h3></div><div class="card"><figure><img src="assets/img/issue-8/cover.jpg" alt="Cover: “Somewhere Over the Salton Sea” — AI-generated art"><figcaption>Cover: “Somewhere Over the Salton Sea” — AI-generated art</figcaption></figure><div class="meta">Issue No. 8 · Dec 11–12, 2026</div><h3><a href="issues/issue-008-2026-12-12.html">A Real House Took Off Under 609 Helium Balloons, Aiming to Fly for 24 Hours. It Landed Near a High School About Eight Hours Later</a></h3></div><div class="card"><figure><img src="assets/img/issue-7/cover.jpg" alt="Cover: “The Forest Keeps a Secret” — AI-generated art"><figcaption>Cover: “The Forest Keeps a Secret” — AI-generated art</figcaption></figure><div class="meta">Issue No. 7 · Dec 10–11, 2026</div><h3><a href="issues/issue-007-2026-12-11.html">Kids Found More Than 60 Gold Rings Buried in a Jar in the Woods. Nobody Claimed Them in Six Months, So Now They Get to Keep Them</a></h3></div><div class="card"><figure><img src="assets/img/issue-6/cover.jpg" alt="Cover: “Last Stop, Somebody’s Driveway” — AI-generated art"><figcaption>Cover: “Last Stop, Somebody’s Driveway” — AI-generated art</figcaption></figure><div class="meta">Issue No. 6 · Dec 9–10, 2026</div><h3><a href="issues/issue-006-2026-12-10.html">Nearly 30 Driverless Waymos Lined Up Outside One Woman’s House at 2 a.m. The App Had Picked Her Address</a></h3></div><div class="card"><figure><img src="assets/img/issue-5/cover.jpg" alt="Cover: “Somewhere Between the Roof and the Living Room” — AI-generated art"><figcaption>Cover: “Somewhere Between the Roof and the Living Room” — AI-generated art</figcaption></figure><div class="meta">Issue No. 5 · Dec 7–9, 2026</div><h3><a href="issues/issue-005-2026-12-09.html">‘Bad Santa’ Got Stuck in a Chimney at 2 a.m. He Says an Animal Was Chasing Him</a></h3></div><div class="card"><figure><img src="assets/img/issue-4/cover.jpg" alt="Cover: “Balance Due” — AI-generated art"><figcaption>Cover: “Balance Due” — AI-generated art</figcaption></figure><div class="meta">Issue No. 4 · Dec 5–7, 2026</div><h3><a href="issues/issue-004-2026-12-07.html">Council Bills Chef £925 Undecillion. Then He Spots the Minus Sign</a></h3></div><div class="card"><figure><img src="assets/img/issue-3/cover.jpg" alt="Cover: “The Missing Chair” — AI-generated art"><figcaption>Cover: “The Missing Chair” — AI-generated art</figcaption></figure><div class="meta">Issue No. 3 · Dec 3–5, 2026</div><h3><a href="issues/issue-003-2026-12-05.html">Mercosur Used AI to Tidy Up an Official Photo. Brazil’s Foreign Minister Came Out With a Moustache</a></h3></div><div class="card"><figure><img src="assets/img/issue-2/cover.jpg" alt="Cover: “The Open Door” — AI-generated art"><figcaption>Cover: “The Open Door” — AI-generated art</figcaption></figure><div class="meta">Issue No. 2 · Dec 1–3, 2026</div><h3><a href="issues/issue-002-2026-12-03.html">An AI Hacker Left Its Own Attack Server Wide Open, and Its Target Walked In</a></h3></div><div class="card"><figure><img src="assets/img/issue-1/cover.jpg" alt="Cover: “The Jester Moon” — AI-generated art"><figcaption>Cover: “The Jester Moon” — AI-generated art</figcaption></figure><div class="meta">Issue No. 1 · Dec 1–2, 2026</div><h3><a href="issues/issue-001-2026-12-02.html">AI Company Publishes a Recipe to Crack “Quantum-Safe” Locks — but the Internet Is Fine, for Now</a></h3></div></div>
