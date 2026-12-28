@@ -9,7 +9,7 @@
 <body>
 <nav class="sitenav" aria-label="Site">
   <a class="brand" href="../index.html">The Crazies</a>
-  <span><a href="../index.html">Home</a><a href="../archive/index.html">Archive</a><a href="../about/index.html">About</a></span>
+  <span><a href="../index.html">Home</a><a href="../archive/index.html">Archive</a><a href="../about/index.html">About</a><a class="navsub" href="#subscribe">Subscribe</a></span>
 </nav>
 <main class="wrap">
 <header class="mast">
@@ -74,6 +74,59 @@
 <p class="small"><a href="../assets/pdfs/The-Crazies-Issue-9-2026-12-14.pdf">Read the printed issue (PDF)</a> · <a href="../archive/index.html">All issues</a></p>
 </div>
 <div class="issue-nav"><a href="issue-008-2026-12-12.html">← Issue No. 8</a><a href="../archive/index.html">Archive</a><a href="issue-010-2026-12-15.html">Issue No. 10 →</a></div>
+<section id="subscribe" class="subscribe" aria-labelledby="subscribe-title">
+  <div class="subscribe-copy">
+    <div class="kick"><span class="kt">Join the list</span></div>
+    <h2 id="subscribe-title">Subscribe to The Crazies</h2>
+    <p>Enter your email to get on the subscriber list for new issues.</p>
+  </div>
+  <div class="subscribe-side">
+    <form class="subscribe-form" action="https://docs.google.com/forms/d/e/1FAIpQLSd3Z7GyUjSfHSZCUFk8pAzIfBTMA8K75GPOr6Ze5TfHjnd_KA/formResponse" method="POST" target="crazies-subscribe-target">
+      <input type="email" name="entry.66994611" required placeholder="Your email address" aria-label="Your email address" autocomplete="email">
+      <input type="text" name="entry.1340051414" placeholder="Your name (optional)" aria-label="Your name (optional)" autocomplete="name">
+      <button type="submit" class="btn primary">Subscribe</button>
+    </form>
+    <p class="subscribe-status" role="status" aria-live="polite"></p>
+    <iframe name="crazies-subscribe-target" style="display:none" title="Subscribe submission"></iframe>
+  </div>
+  <script>
+  (function () {
+    var box = document.getElementById("subscribe");
+    var form = box.querySelector("form");
+    var btn = form.querySelector("button");
+    var status = box.querySelector(".subscribe-status");
+    var frame = box.querySelector("iframe");
+    var pending = false, timer = null;
+    function done() {
+      if (!pending) return;
+      pending = false;
+      clearTimeout(timer);
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = "Subscribe";
+      status.className = "subscribe-status ok";
+      status.textContent = "You're subscribed! Thanks for reading The Crazies.";
+    }
+    form.addEventListener("submit", function (e) {
+      if (pending) { e.preventDefault(); return; }
+      if (navigator.onLine === false) {
+        e.preventDefault();
+        status.className = "subscribe-status err";
+        status.textContent = "You appear to be offline. Check your connection and try again.";
+        return;
+      }
+      pending = true;
+      form.target = "crazies-subscribe-target";
+      status.className = "subscribe-status";
+      status.textContent = "";
+      btn.disabled = true;
+      btn.textContent = "Subscribing…";
+      timer = setTimeout(done, 1500);
+    });
+    frame.addEventListener("load", done);
+  })();
+  </script>
+</section>
 <div class="endmark">The Crazies</div>
 
 </main>
