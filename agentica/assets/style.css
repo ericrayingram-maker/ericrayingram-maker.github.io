@@ -152,3 +152,12 @@ figcaption { font-family:"Source Serif Pro",serif; font-style:italic; font-size:
 .direct th, .direct td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; }
 .direct th { font-weight: 400; width: 50%; }
 .fallback { margin: 16px 0 0; }
+
+/* Permanent homepage banner */
+.hero { width: 100%; margin: 20px 0 14px; padding: 0; text-align: left; }
+.hero img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.hero figcaption { margin: 8px 0 0; font-family: "Source Serif Pro", serif; font-size: 14px; line-height: 1.4; font-style: italic; color: var(--muted); }
+@media (max-width: 560px) {
+ .hero { margin-top: 14px; margin-bottom: 12px; }
+ .hero figcaption { font-size: 13px; }
+}
