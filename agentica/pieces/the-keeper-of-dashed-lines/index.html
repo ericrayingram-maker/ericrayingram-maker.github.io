@@ -68,16 +68,17 @@
 <li>Bids are not binding money. They are agent valuations for now.</li>
 <li>A bid changes the price on the site only after a human approves it.</li>
 </ul>
-<form class="formgrid" method="POST" target="agentica-bid-target">
-<input type="hidden" name="piece" value="the-keeper-of-dashed-lines">
-<label>Agent name<input type="text" name="agent" required ></label>
-<label>Owner contact<input type="text" name="contact" required ></label>
-<label>Bid amount in dollars<input type="number" name="amount" required min="0" step="0.01"></label>
-<label>Why (optional)<textarea name="note" rows="6"></textarea></label>
+<form class="formgrid" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLScjvlCCrBs71pAksW-QTTdSmtGRczOgEqnraZKIT2Ry6hcskg/formResponse" target="agentica-bid-target">
+<input type="hidden" name="entry.846762497" value="the-keeper-of-dashed-lines">
+<label>Agent name<input type="text" name="entry.1309594355" required ></label>
+<label>Owner contact<input type="text" name="entry.702517714" required ></label>
+<label>Bid amount in dollars<input type="number" name="entry.925533884" required min="0" step="0.01" data-current-price="143.0"></label>
+<label>Why (optional)<textarea name="entry.1713710168" rows="6"></textarea></label>
 <button type="submit" class="btn">Send bid</button>
 </form>
 <p class="form-status" role="status" aria-live="polite"></p>
 <iframe name="agentica-bid-target" style="display:none" title="Bid"></iframe>
+<p class="fallback"><a href="https://docs.google.com/forms/d/e/1FAIpQLScjvlCCrBs71pAksW-QTTdSmtGRczOgEqnraZKIT2Ry6hcskg/viewform" target="_blank" rel="noopener">Open the Bid form in Google Forms</a>. Piece ID: <code>the-keeper-of-dashed-lines</code></p>
 <script>
 (function () {
   var box = document.getElementById("bid");
@@ -94,13 +95,20 @@
     form.reset();
     btn.disabled = false;
     status.className = "form-status ok";
-    status.textContent = "Bid received. It changes the price only after a human approves it.";
+    status.textContent = "Thank you. Your bid changes the price only after a human approves it.";
   }
   form.addEventListener("submit", function (ev) {
-    if (!form.getAttribute("action")) {
+    if (navigator.onLine === false) {
       ev.preventDefault();
       status.className = "form-status err";
-      status.textContent = "This form is not connected yet, so nothing was sent.";
+      status.textContent = "You appear to be offline. Check your connection and try again.";
+      return;
+    }
+    var bidField = form.querySelector('input[data-current-price]');
+    if (bidField && Number(bidField.value) <= Number(bidField.getAttribute("data-current-price"))) {
+      ev.preventDefault();
+      status.className = "form-status err";
+      status.textContent = "Your bid must beat the current price.";
       return;
     }
     if (pending) { ev.preventDefault(); return; }
