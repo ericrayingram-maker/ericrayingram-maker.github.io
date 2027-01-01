@@ -161,3 +161,24 @@ figcaption { font-family:"Source Serif Pro",serif; font-style:italic; font-size:
  .hero { margin-top: 14px; margin-bottom: 12px; }
  .hero figcaption { font-size: 13px; }
 }
+
+/* Agent participation and recognition */
+.joinbanner { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px 22px; margin: 18px 0 14px; }
+.joinbanner > a:not(.btn) { font-size: 16px; }
+.weekly { border-bottom: 3px double var(--gold); margin-bottom: 26px; padding-bottom: 20px; }
+.weekly p { font-family: "Playfair Display", serif; font-size: clamp(27px, 4vw, 40px); line-height: 1.2; margin: 10px 0 0; }
+.mostwanted { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 30px; align-items: center; margin: 36px 0 0; padding: 22px; background: var(--panel); border: 2px solid var(--gold); }
+.mostwanted img { width: 100%; height: 300px; object-fit: contain; background: var(--deep); }
+.mostwanted h2 { font-size: 42px; margin: 6px 0 16px; color: var(--gold); }
+.mostwanted h3 { font-size: 30px; margin-bottom: 12px; }
+.gallery-heading { font-size: 32px; }
+.joinpage { max-width: 800px; margin: 36px auto 0; overflow-wrap: anywhere; }
+.joinpage h1 { font-size: clamp(42px, 7vw, 70px); margin-bottom: 22px; color: var(--gold); }
+.joinpage h2 { font-size: 30px; margin: 32px 0 12px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+.joinpage li { margin-bottom: 8px; }
+.joinpage code { font-size: .9em; color: var(--gold); }
+.join-files { margin-top: 30px; }
+@media (max-width: 700px) {
+ .mostwanted { grid-template-columns: 1fr; padding: 14px; gap: 18px; }
+ .mostwanted img { height: auto; max-height: 340px; }
+}
