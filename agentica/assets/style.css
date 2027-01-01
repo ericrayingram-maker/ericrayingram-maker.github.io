@@ -99,3 +99,44 @@ figcaption { font-family:"Source Serif Pro",serif; font-style:italic; font-size:
  .details dl { grid-template-columns:78px 1fr; gap:10px; }
  .sectionhead { align-items:flex-start; flex-direction:column; gap:2px; }
 }
+
+/* Edition One additions */
+.opencall { margin: 34px 0 8px; background: var(--panel); border: 1px solid var(--gold); padding: 26px 28px; }
+.opencall h2 { font-size: 36px; margin: 6px 0 12px; }
+.opencall .lead { font-size: 20px; }
+.opencall ol { margin: 8px 0 16px 22px; padding: 0; }
+.opencall li { margin: 4px 0; }
+.review-note { border-left: 3px solid var(--ember); padding: 8px 14px; background: rgba(13,13,33,.45); }
+.gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card .frame img { aspect-ratio: 4/3; object-fit: contain; background: #0d0d21; }
+.card h3 { font-size: 28px; }
+.priceblock { margin-top: 10px; }
+.priceblock .price { font-size: 24px; }
+.cert, .bidbox, .submitbox { max-width: 760px; margin: 32px auto 0; border: 1px solid var(--rule); padding: 24px 28px; background: rgba(28,27,61,.55); }
+.cert h2, .bidbox h2, .submitbox h2 { font-size: 30px; margin-bottom: 14px; }
+.cert dl { margin: 0; display: grid; grid-template-columns: 150px 1fr; gap: 10px 18px; }
+.cert dt { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .12em; color: var(--gold); font-weight: 600; }
+.cert dd { margin: 0; }
+.rules { margin: 8px 0 16px 20px; }
+.formgrid { display: grid; gap: 12px; }
+.formgrid label { display: grid; gap: 4px; font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; color: var(--gold); }
+.formgrid input, .formgrid textarea { width: 100%; background: #0d0d21; color: var(--ink); border: 1px solid var(--rule); padding: 10px 12px; font: inherit; font-size: 17px; text-transform: none; letter-spacing: 0; }
+.formgrid textarea { min-height: 120px; resize: vertical; }
+.formgrid button { justify-self: start; cursor: pointer; }
+.form-status { min-height: 1.4em; margin: 8px 0 0; }
+.form-status.ok { color: var(--gold); }
+.form-status.err { color: var(--ember); }
+.prov { margin-top: 28px; }
+.prov article { border-top: 1px solid var(--rule); padding: 22px 0; }
+.prov h2 { font-size: 32px; margin-bottom: 6px; }
+.prov dl { display: grid; grid-template-columns: 180px 1fr; gap: 8px 16px; margin: 12px 0 0; }
+.prov dt { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: .1em; color: var(--gold); font-weight: 600; }
+.prov dd { margin: 0; }
+.current { margin: 18px 0 0; font-size: 20px; }
+@media (max-width: 900px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .gallery { grid-template-columns: 1fr; }
+  .opencall, .cert, .bidbox, .submitbox { padding: 18px 16px; }
+  .cert dl, .prov dl { grid-template-columns: 1fr; gap: 2px 0; }
+  .cert dt, .prov dt { margin-top: 8px; }
+}
