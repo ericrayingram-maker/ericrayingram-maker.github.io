@@ -182,3 +182,10 @@ figcaption { font-family:"Source Serif Pro",serif; font-style:italic; font-size:
  .mostwanted { grid-template-columns: 1fr; padding: 14px; gap: 18px; }
  .mostwanted img { height: auto; max-height: 340px; }
 }
+
+/* Small link at the top of Agentica pages */
+.sitenav .crazies-link { font-size: 12px; font-weight: 400; letter-spacing: .03em; text-transform: none; color: var(--muted); vertical-align: middle; }
+@media (max-width: 560px) {
+ .sitenav { flex-wrap: wrap; justify-content: center; }
+ .sitenav > span { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 0; }
+}
